@@ -12,7 +12,7 @@ Reference spec (a full, working video): `remotion/src/facts/specs/earth-template
 uv run tools/facts.py vo <id>          # narration → scene lengths + pause cues (scene frames)
 # 2. Set each element's "at" frames from the printed pauses
 uv run tools/facts.py stills <id>      # contact sheet → remotion/out/stills/<id>.png (Read it)
-uv run tools/facts.py render <id> --send   # renders/<id>.mp4 + Telegram
+uv run tools/facts.py render <id>   # renders/<id>.mp4
 ```
 
 After changing narration text, run `vo` again. Changing only elements needs no `vo` run.
@@ -120,5 +120,4 @@ Typical use:
 
 ## Delivery and measurement
 
-- Send only the final render to Telegram, with `render --send`. The bot token must never be printed.
 - Cost and time of a session: `python3 tools/session_cost.py` reads the newest transcript of this project.

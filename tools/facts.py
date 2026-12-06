@@ -2,7 +2,7 @@
 """Facts-video pipeline (see FACTS_TEMPLATE.md). Run from the project root with uv run:
   facts.py vo <id>                 Kokoro narration from spec → normalized clips, scene lengths, pause cues
   facts.py stills <id> [frames…]   contact sheet (default: one frame per scene) → compare/remotion/out/stills/<id>.png
-  facts.py render <id> [--send]    render renders/<id>.mp4 (and send to Telegram)
+  facts.py render <id>             render renders/<id>.mp4
 """
 import json, math, os, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,16 +64,15 @@ def stills(i, frames):
     subprocess.run([sys.executable, "-c", code, sheet] + [f"{d}/{fr}.png" for fr in frames], check=True)
     print("frames", frames, "→", sheet)
 
-def render(i, send):
+def render(i):
     t0 = time.time(); outp = f"{ROOT}/renders/{i}.mp4"
     subprocess.run(["npx", "remotion", "render", "src/index.ts", f"Facts-{i}", outp, "--log=error"], cwd=RM, check=True)
     print(f"rendered {outp} in {time.time() - t0:.0f} s, {os.path.getsize(outp) / 1e6:.1f} MB")
-    if send: subprocess.run([f"{ROOT}/tools/send_telegram.sh", outp, spec(i)["title"]], check=True)
 
 if __name__ == "__main__":
     cmd, i = sys.argv[1], sys.argv[2]
     if cmd == "vo": vo(i)
     elif cmd == "stills": stills(i, [int(x) for x in sys.argv[3:]])
-    elif cmd == "render": render(i, "--send" in sys.argv)
+    elif cmd == "render": render(i)
     elif cmd == "registry": registry()
     else: sys.exit(__doc__)
