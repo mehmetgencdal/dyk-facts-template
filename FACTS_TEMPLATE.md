@@ -32,7 +32,7 @@ Type-check custom code with `cd remotion && npx tsc --noEmit -p .`.
 
 ```jsonc
 {
-  "id": "earth-template", "title": "caption for Telegram", "voice": "am_michael",
+  "id": "earth-template", "title": "video title", "voice": "am_michael",
   "background": "clouds",            // clouds | space | cells | ocean
   "colors": { "bg1": "#0B1D3A", "bg2": "#0F3D3E", "accent": "#FFD166", "accent2": "#06D6A0", "hot": "#FF6B6B", "cool": "#4CC9F0", "...": "your own names" },
   "badge": "FACT",
