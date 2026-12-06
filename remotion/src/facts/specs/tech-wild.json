@@ -1,0 +1,70 @@
+{
+ "id": "tech-wild",
+ "title": "4 tech facts that sound made up",
+ "voice": "am_michael",
+ "background": "space",
+ "colors": { "bg1": "#0B1020", "bg2": "#1B1B4B", "accent": "#FFD166", "accent2": "#06D6A0", "hot": "#FF6B6B", "cool": "#4CC9F0", "grey": "#8D99AE" },
+ "badge": "FACT",
+ "scenes": [
+  { "name": "Hook", "vo": "Did you know technology is weirder than you think? Here are four facts that sound made up.",
+    "elements": [
+     { "type": "art", "kind": "bolt", "x": 540, "y": 1450, "r": 300, "at": 2, "enter": "rise" },
+     { "type": "pill", "text": "DID YOU KNOW?", "top": 200, "at": 12 },
+     { "type": "text", "text": "Technology is", "top": 370, "size": 104, "at": 26 },
+     { "type": "text", "text": "WEIRDER", "top": 490, "size": 170, "color": "cool", "at": 46, "enter": "big" },
+     { "type": "text", "text": "than you think", "top": 690, "size": 90, "at": 64 },
+     { "type": "pill", "text": "4 FACTS THAT SOUND MADE UP", "top": 840, "size": 54, "bg": "hot", "color": "white", "at": 104 },
+     { "type": "sfx", "name": "whoosh", "at": 2 }, { "type": "sfx", "name": "pop", "at": 12, "volume": 0.8 },
+     { "type": "sfx", "name": "pop", "at": 26 }, { "type": "sfx", "name": "blip", "at": 46, "volume": 0.7 },
+     { "type": "sfx", "name": "pop", "at": 64 }, { "type": "sfx", "name": "ding", "at": 104, "volume": 0.5 }
+    ] },
+  { "name": "Cables", "badge": true, "vo": "Number one: more than ninety percent of international internet traffic travels through cables on the ocean floor, not through satellites.",
+    "elements": [
+     { "type": "text", "text": "The internet lives\n[under the sea|cool]", "top": 200, "size": 88, "at": 40 },
+     { "type": "art", "kind": "box", "c": "#12365E", "x": 540, "y": 1250, "r": 480, "at": 60, "enter": "fade" },
+     { "type": "counter", "to": 90, "prefix": ">", "suffix": "%", "top": 700, "size": 220, "color": "cool", "at": 70, "dur": 70 },
+     { "type": "text", "text": "of international traffic\nuses [undersea cables|accent]", "top": 1000, "size": 60, "at": 150 },
+     { "type": "pill", "text": "NOT SATELLITES", "top": 1500, "size": 66, "bg": "hot", "color": "white", "at": 232 },
+     { "type": "sfx", "name": "pop", "at": 40 }, { "type": "sfx", "name": "riser", "at": 70, "volume": 0.4 },
+     { "type": "sfx", "name": "pop", "at": 150 }, { "type": "sfx", "name": "ding", "at": 232, "volume": 0.6 }
+    ] },
+  { "name": "Hard drive", "badge": true, "vo": "Number two: in 1980, the first hard drive that could hold one gigabyte weighed about two hundred and fifty kilograms and cost around forty thousand dollars.",
+    "elements": [
+     { "type": "text", "text": "The first [1 GB|accent] drive", "top": 200, "size": 88, "at": 40 },
+     { "type": "art", "kind": "box", "c": "grey", "x": 540, "y": 800, "r": 420, "at": 60, "enter": "big" },
+     { "type": "counter", "to": 250, "suffix": " kg", "top": 1150, "size": 170, "color": "accent", "at": 110, "dur": 60 },
+     { "type": "counter", "to": 40000, "prefix": "$", "top": 1380, "size": 130, "color": "hot", "at": 265, "dur": 50 },
+     { "type": "pill", "text": "1980", "top": 1650, "size": 70, "at": 92 },
+     { "type": "sfx", "name": "pop", "at": 40 }, { "type": "sfx", "name": "blip", "at": 60, "volume": 0.7 },
+     { "type": "sfx", "name": "riser", "at": 110, "volume": 0.4 }, { "type": "sfx", "name": "ding", "at": 265, "volume": 0.5 }, { "type": "sfx", "name": "pop", "at": 92 }
+    ] },
+  { "name": "Coffee webcam", "badge": true, "vo": "Number three: the first webcam was pointed at a coffee pot. In 1991, researchers at Cambridge used it so they would not walk to an empty pot.",
+    "elements": [
+     { "type": "text", "text": "The first webcam\nwatched [COFFEE|accent]", "top": 200, "size": 88, "at": 40 },
+     { "type": "art", "kind": "box", "c": "#2B2B2B", "x": 540, "y": 800, "r": 380, "at": 60, "enter": "fade" },
+     { "type": "art", "kind": "glow", "x": 540, "y": 800, "r": 200, "c": "cool", "at": 70 },
+     { "type": "pill", "text": "CAMBRIDGE · 1991", "top": 1150, "size": 60, "at": 139 },
+     { "type": "text", "text": "No more trips to an\n[empty pot|hot]", "top": 1350, "size": 70, "at": 192 },
+     { "type": "sfx", "name": "pop", "at": 40 }, { "type": "sfx", "name": "click", "at": 70, "volume": 0.6 },
+     { "type": "sfx", "name": "ding", "at": 139, "volume": 0.5 }, { "type": "sfx", "name": "pop", "at": 192 }
+    ] },
+  { "name": "Apollo", "badge": true, "vo": "And number four, the craziest: your phone is millions of times more powerful than the computer that guided Apollo 11 to the Moon.",
+    "elements": [
+     { "type": "text", "text": "The [craziest|hot]\none:", "top": 230, "size": 110, "at": 8, "until": 76 },
+     { "type": "text", "text": "Your [PHONE|cool] beats the\n[Apollo 11|accent] computer", "top": 200, "size": 78, "at": 82, "enter": "big" },
+     { "type": "art", "kind": "moon", "x": 540, "y": 750, "r": 260, "at": 90, "enter": "fade" },
+     { "type": "counter", "to": 1000000, "suffix": "×", "prefix": "~", "top": 1150, "size": 150, "color": "accent2", "at": 150, "dur": 90 },
+     { "type": "pill", "text": "MORE POWERFUL THAN APOLLO", "top": 1450, "size": 56, "bg": "accent2", "at": 250 },
+     { "type": "sfx", "name": "riser", "at": 0, "volume": 0.5 }, { "type": "sfx", "name": "pop", "at": 8 },
+     { "type": "sfx", "name": "swoosh", "at": 76, "volume": 0.5 }, { "type": "sfx", "name": "sparkle", "at": 90 },
+     { "type": "sfx", "name": "riser", "at": 150, "volume": 0.4 }, { "type": "sfx", "name": "ding", "at": 250, "volume": 0.7 }
+    ] },
+  { "name": "Outro", "vo": "Which one surprised you most? Follow for more!",
+    "elements": [
+     { "type": "text", "text": "Which one\n[surprised you]\nmost?", "top": 300, "size": 92, "at": 4 },
+     { "type": "pill", "text": "FOLLOW FOR MORE", "top": 680, "size": 80, "at": 66 },
+     { "type": "art", "kind": "star", "x": 540, "y": 1350, "r": 240, "at": 18, "motion": "pulse" },
+     { "type": "sfx", "name": "pop", "at": 4 }, { "type": "sfx", "name": "shimmer", "at": 18, "volume": 0.4 }, { "type": "sfx", "name": "pop", "at": 66 }
+    ] }
+ ]
+}

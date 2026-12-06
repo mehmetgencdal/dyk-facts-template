@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+renders/
+remotion/out/
+remotion/public/vo/
+remotion/src/facts/timing/*.json
+.env
+.DS_Store

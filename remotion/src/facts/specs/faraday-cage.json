@@ -1,0 +1,77 @@
+{
+ "id": "faraday-cage",
+ "title": "4 Faraday cage facts that sound made up",
+ "voice": "am_michael",
+ "background": "space",
+ "colors": { "bg1": "#0A1128", "bg2": "#1C2541", "accent": "#FFD166", "accent2": "#06D6A0", "hot": "#FF6B6B", "cool": "#4CC9F0", "metal": "#9AA5B1" },
+ "badge": "FACT",
+ "scenes": [
+  { "name": "Hook", "vo": "Did you know a metal cage can block lightning? Here are four Faraday cage facts.",
+    "elements": [
+     { "type": "art", "kind": "bolt", "x": 540, "y": 1450, "r": 300, "at": 2, "enter": "rise" },
+     { "type": "pill", "text": "DID YOU KNOW?", "top": 200, "at": 12 },
+     { "type": "text", "text": "A metal cage can", "top": 370, "size": 96, "at": 26 },
+     { "type": "text", "text": "BLOCK", "top": 490, "size": 170, "color": "cool", "at": 46, "enter": "big" },
+     { "type": "text", "text": "lightning", "top": 690, "size": 100, "at": 64 },
+     { "type": "pill", "text": "4 FARADAY CAGE FACTS", "top": 840, "size": 58, "bg": "hot", "color": "white", "at": 104 },
+     { "type": "sfx", "name": "whoosh", "at": 2 }, { "type": "sfx", "name": "pop", "at": 12, "volume": 0.8 },
+     { "type": "sfx", "name": "pop", "at": 26 }, { "type": "sfx", "name": "blip", "at": 46, "volume": 0.7 },
+     { "type": "sfx", "name": "pop", "at": 64 }, { "type": "sfx", "name": "ding", "at": 104, "volume": 0.5 }
+    ] },
+  { "name": "Airplane", "badge": true, "vo": "Number one: airplanes get struck by lightning about once a year, and passengers are usually fine. The metal skin works like a Faraday cage.",
+    "elements": [
+     { "type": "art", "kind": "cloud", "x": 540, "y": 600, "r": 300, "enter": "fade" },
+     { "type": "text", "text": "Planes get [struck|accent]\nby lightning", "top": 200, "size": 88, "at": 44 },
+     { "type": "art", "kind": "bolt", "x": 545, "y": 840, "r": 200, "at": 80, "until": 94, "enter": "fade" },
+     { "type": "flash", "at": 80 },
+     { "type": "counter", "to": 1, "prefix": "~", "suffix": " / year", "top": 1150, "size": 150, "color": "accent", "at": 100, "dur": 20 },
+     { "type": "text", "text": "Metal skin = [Faraday cage|cool]", "top": 1450, "size": 62, "at": 209 },
+     { "type": "pill", "text": "PASSENGERS ARE SAFE", "top": 1620, "bg": "accent2", "size": 62, "at": 250 },
+     { "type": "sfx", "name": "pop", "at": 44 }, { "type": "sfx", "name": "reveal", "at": 80, "volume": 0.5 },
+     { "type": "sfx", "name": "pop", "at": 100 }, { "type": "sfx", "name": "pop", "at": 209 }, { "type": "sfx", "name": "ding", "at": 250, "volume": 0.7 }
+    ] },
+  { "name": "Microwave", "badge": true, "vo": "Number two: the mesh on your microwave door is a tiny Faraday cage. Its holes are too small for microwaves to escape, but light passes through.",
+    "elements": [
+     { "type": "text", "text": "Your [microwave|hot] door\nis a Faraday cage", "top": 200, "size": 84, "at": 44 },
+     { "type": "art", "kind": "box", "c": "metal", "x": 540, "y": 800, "r": 420, "at": 60, "enter": "big" },
+     { "type": "grid", "kind": "ring", "x": 340, "y": 700, "count": 9, "cols": 3, "dx": 200, "dy": 140, "r": 40, "c": "dark", "at": 120, "stagger": 4 },
+     { "type": "pill", "text": "MICROWAVES: BLOCKED", "top": 1180, "size": 56, "bg": "hot", "color": "white", "at": 170 },
+     { "type": "pill", "text": "LIGHT: PASSES", "top": 1300, "size": 56, "bg": "accent", "at": 261 },
+     { "type": "sfx", "name": "pop", "at": 44 }, { "type": "sfx", "name": "blip", "at": 60, "volume": 0.7 },
+     { "type": "sfx", "name": "pop", "at": 120 }, { "type": "sfx", "name": "pop", "at": 170 }, { "type": "sfx", "name": "ding", "at": 261, "volume": 0.5 }
+    ] },
+  { "name": "Phone", "badge": true, "vo": "Number three: a phone inside a closed metal box can lose its signal. A good Faraday bag can block calls, Wi-Fi and GPS.",
+    "elements": [
+     { "type": "text", "text": "Metal box = [NO SIGNAL|hot]", "top": 200, "size": 84, "at": 44 },
+     { "type": "art", "kind": "box", "c": "metal", "x": 540, "y": 800, "r": 380, "at": 60, "enter": "fade" },
+     { "type": "art", "kind": "glow", "x": 540, "y": 800, "r": 160, "c": "cool", "at": 70, "until": 110, "motion": "pulse" },
+     { "type": "pill", "text": "CALLS", "top": 1150, "size": 60, "bg": "hot", "color": "white", "at": 160 },
+     { "type": "pill", "text": "WI-FI", "top": 1270, "size": 60, "bg": "hot", "color": "white", "at": 185 },
+     { "type": "pill", "text": "GPS", "top": 1390, "size": 60, "bg": "hot", "color": "white", "at": 210 },
+     { "type": "sfx", "name": "pop", "at": 44 }, { "type": "sfx", "name": "click", "at": 70, "volume": 0.6 },
+     { "type": "sfx", "name": "pop", "at": 160 }, { "type": "sfx", "name": "pop", "at": 185 }, { "type": "sfx", "name": "ding", "at": 210, "volume": 0.6 }
+    ] },
+  { "name": "Faraday", "badge": true, "vo": "And number four, the craziest: in 1836, Michael Faraday built a cage twelve feet wide, sat inside while huge sparks hit it, and felt nothing.",
+    "elements": [
+     { "type": "text", "text": "The [craziest|hot]\none:", "top": 230, "size": 110, "at": 8, "until": 76 },
+     { "type": "text", "text": "Faraday sat [inside|accent2]\nhuge sparks", "top": 200, "size": 84, "at": 82, "enter": "big" },
+     { "type": "art", "kind": "box", "c": "metal", "x": 540, "y": 800, "r": 450, "at": 90, "enter": "fade" },
+     { "type": "art", "kind": "person", "x": 540, "y": 800, "r": 120, "at": 100 },
+     { "type": "art", "kind": "bolt", "x": 300, "y": 800, "r": 180, "at": 160, "until": 175, "enter": "fade" },
+     { "type": "art", "kind": "bolt", "x": 780, "y": 800, "r": 180, "at": 190, "until": 205, "enter": "fade" },
+     { "type": "flash", "at": 160 }, { "type": "flash", "at": 190 },
+     { "type": "pill", "text": "1836 · ~12 FEET WIDE", "top": 1200, "size": 56, "at": 150 },
+     { "type": "pill", "text": "HE FELT NOTHING", "top": 1330, "size": 70, "bg": "accent2", "at": 232 },
+     { "type": "sfx", "name": "riser", "at": 0, "volume": 0.5 }, { "type": "sfx", "name": "pop", "at": 8 },
+     { "type": "sfx", "name": "swoosh", "at": 76, "volume": 0.5 }, { "type": "sfx", "name": "reveal", "at": 160, "volume": 0.5 },
+     { "type": "sfx", "name": "reveal", "at": 190, "volume": 0.5 }, { "type": "sfx", "name": "ding", "at": 232, "volume": 0.7 }
+    ] },
+  { "name": "Outro", "vo": "Which one surprised you most? Follow for more!",
+    "elements": [
+     { "type": "text", "text": "Which one\n[surprised you]\nmost?", "top": 300, "size": 92, "at": 4 },
+     { "type": "pill", "text": "FOLLOW FOR MORE", "top": 680, "size": 80, "at": 66 },
+     { "type": "art", "kind": "bolt", "x": 540, "y": 1350, "r": 260, "at": 18 },
+     { "type": "sfx", "name": "pop", "at": 4 }, { "type": "sfx", "name": "shimmer", "at": 18, "volume": 0.4 }, { "type": "sfx", "name": "pop", "at": 66 }
+    ] }
+ ]
+}

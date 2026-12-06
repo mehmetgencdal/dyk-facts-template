@@ -1,0 +1,79 @@
+{
+ "id": "animals-wild",
+ "title": "4 animal facts that sound made up",
+ "voice": "am_michael",
+ "background": "ocean",
+ "colors": { "bg1": "#0A2540", "bg2": "#12494F", "accent": "#FFD166", "accent2": "#06D6A0", "hot": "#FF6B6B", "cool": "#4CC9F0", "brown": "#B5835A", "pink": "#F78FB3" },
+ "badge": "FACT",
+ "scenes": [
+  { "name": "Hook", "vo": "Did you know animals are stranger than fiction? Here are four facts that sound made up.",
+    "elements": [
+     { "type": "art", "kind": "heart", "x": 540, "y": 1450, "r": 260, "c": "hot", "at": 2, "enter": "rise", "motion": "pulse" },
+     { "type": "pill", "text": "DID YOU KNOW?", "top": 200, "at": 12 },
+     { "type": "text", "text": "Animals are", "top": 370, "size": 104, "at": 26 },
+     { "type": "text", "text": "STRANGE", "top": 490, "size": 170, "color": "accent2", "at": 46, "enter": "big" },
+     { "type": "text", "text": "than fiction", "top": 690, "size": 90, "at": 64 },
+     { "type": "pill", "text": "4 FACTS THAT SOUND MADE UP", "top": 840, "size": 54, "bg": "hot", "color": "white", "at": 104 },
+     { "type": "sfx", "name": "whoosh", "at": 2 }, { "type": "sfx", "name": "pop", "at": 12, "volume": 0.8 },
+     { "type": "sfx", "name": "pop", "at": 26 }, { "type": "sfx", "name": "blip", "at": 46, "volume": 0.7 },
+     { "type": "sfx", "name": "pop", "at": 64 }, { "type": "sfx", "name": "ding", "at": 104, "volume": 0.5 }
+    ] },
+  { "name": "Mantis shrimp", "badge": true, "vo": "Number one: the mantis shrimp can punch as fast as a small-caliber bullet. Its strike is so fast it creates bubbles that collapse with a flash of heat.",
+    "elements": [
+     { "type": "text", "text": "The [MANTIS SHRIMP|hot]\npunches like a bullet", "top": 200, "size": 84, "at": 40 },
+     { "type": "art", "kind": "glow", "x": 540, "y": 800, "r": 220, "c": "hot", "at": 60 },
+     { "type": "art", "kind": "bolt", "x": 540, "y": 800, "r": 200, "at": 70, "until": 84, "enter": "fade" },
+     { "type": "flash", "at": 70 },
+     { "type": "counter", "to": 80, "suffix": " km/h", "top": 1100, "size": 150, "color": "accent", "at": 90, "dur": 60 },
+     { "type": "art", "kind": "drop", "x": 340, "y": 1450, "r": 90, "c": "cool", "at": 170, "motion": "bob" },
+     { "type": "art", "kind": "drop", "x": 540, "y": 1500, "r": 120, "c": "cool", "at": 180, "motion": "bob" },
+     { "type": "art", "kind": "drop", "x": 740, "y": 1450, "r": 90, "c": "cool", "at": 190, "motion": "bob" },
+     { "type": "pill", "text": "HEAT-FLASH BUBBLES", "top": 1680, "size": 50, "bg": "hot", "color": "white", "at": 200 },
+     { "type": "sfx", "name": "pop", "at": 40 }, { "type": "sfx", "name": "reveal", "at": 70, "volume": 0.6 },
+     { "type": "sfx", "name": "riser", "at": 90, "volume": 0.4 }, { "type": "sfx", "name": "bubbles", "at": 170, "volume": 0.5 }, { "type": "sfx", "name": "ding", "at": 200, "volume": 0.6 }
+    ] },
+  { "name": "Wombat", "badge": true, "vo": "Number two: wombats are the only animals known to produce cube-shaped poop. Their intestines shape it, and they stack it to mark their territory.",
+    "elements": [
+     { "type": "text", "text": "Only [WOMBATS|brown]\nmake cube-shaped poop", "top": 200, "size": 84, "at": 40 },
+     { "type": "art", "kind": "box", "c": "brown", "x": 540, "y": 800, "r": 260, "at": 60, "enter": "big" },
+     { "type": "pill", "text": "shaped by their intestines", "top": 1120, "size": 54, "at": 175 },
+     { "type": "grid", "kind": "box", "x": 360, "y": 1450, "count": 6, "cols": 3, "dx": 180, "dy": 150, "r": 70, "c": "brown", "at": 226, "stagger": 6 },
+     { "type": "text", "text": "stacked to mark [territory|accent]", "top": 1700, "size": 54, "at": 245, "enter": "slide" },
+     { "type": "sfx", "name": "pop", "at": 40 }, { "type": "sfx", "name": "blip", "at": 60, "volume": 0.7 },
+     { "type": "sfx", "name": "pop", "at": 175 }, { "type": "sfx", "name": "pop", "at": 226 }, { "type": "sfx", "name": "ding", "at": 245, "volume": 0.5 }
+    ] },
+  { "name": "Tardigrade", "badge": true, "vo": "Number three: tardigrades, tiny water bears, survived ten days in the vacuum of space. Some even laid eggs afterwards.",
+    "elements": [
+     { "type": "text", "text": "[WATER BEARS|cool] survived\n[SPACE|accent]", "top": 200, "size": 90, "at": 40 },
+     { "type": "art", "kind": "star", "x": 200, "y": 700, "r": 40, "at": 50, "motion": "pulse" },
+     { "type": "art", "kind": "star", "x": 880, "y": 620, "r": 50, "at": 56, "motion": "pulse" },
+     { "type": "art", "kind": "star", "x": 780, "y": 1000, "r": 36, "at": 62, "motion": "pulse" },
+     { "type": "art", "kind": "planet", "c": "pink", "c2": "#E56B9A", "x": 540, "y": 850, "r": 150, "at": 70, "motion": "bob" },
+     { "type": "counter", "to": 10, "suffix": " DAYS", "top": 1150, "size": 160, "color": "accent", "at": 120, "dur": 50 },
+     { "type": "text", "text": "in the vacuum of space", "top": 1360, "size": 56, "at": 150, "enter": "fade" },
+     { "type": "pill", "text": "SOME EVEN LAID EGGS", "top": 1600, "size": 62, "bg": "accent2", "at": 205 },
+     { "type": "sfx", "name": "pop", "at": 40 }, { "type": "sfx", "name": "sparkle", "at": 70, "volume": 0.5 },
+     { "type": "sfx", "name": "riser", "at": 120, "volume": 0.4 }, { "type": "sfx", "name": "pop", "at": 150 }, { "type": "sfx", "name": "ding", "at": 205, "volume": 0.6 }
+    ] },
+  { "name": "Jellyfish", "badge": true, "vo": "And number four, the craziest: a tiny jellyfish called Turritopsis dohrnii can turn back into a baby when stressed, restarting its life again and again.",
+    "elements": [
+     { "type": "text", "text": "The [craziest|hot]\none:", "top": 230, "size": 110, "at": 8, "until": 76 },
+     { "type": "text", "text": "This jellyfish can\n[RESTART|accent2] its life", "top": 200, "size": 84, "at": 82, "enter": "big" },
+     { "type": "art", "kind": "glow", "x": 540, "y": 850, "r": 280, "c": "pink", "at": 90 },
+     { "type": "art", "kind": "heart", "x": 540, "y": 850, "r": 160, "c": "pink", "at": 95, "motion": "pulse" },
+     { "type": "art", "kind": "ring", "x": 540, "y": 850, "r": 300, "c": "accent", "at": 150, "motion": "pulse" },
+     { "type": "pill", "text": "ADULT → BABY", "top": 1300, "size": 80, "at": 160 },
+     { "type": "text", "text": "again and again", "top": 1480, "size": 70, "color": "accent2", "at": 254, "enter": "slide" },
+     { "type": "sfx", "name": "riser", "at": 0, "volume": 0.5 }, { "type": "sfx", "name": "pop", "at": 8 },
+     { "type": "sfx", "name": "swoosh", "at": 76, "volume": 0.5 }, { "type": "sfx", "name": "sparkle", "at": 95 },
+     { "type": "sfx", "name": "pop", "at": 160 }, { "type": "sfx", "name": "ding", "at": 254, "volume": 0.7 }
+    ] },
+  { "name": "Outro", "vo": "Which one surprised you most? Follow for more!",
+    "elements": [
+     { "type": "text", "text": "Which one\n[surprised you]\nmost?", "top": 300, "size": 92, "at": 4 },
+     { "type": "pill", "text": "FOLLOW FOR MORE", "top": 680, "size": 80, "at": 66 },
+     { "type": "art", "kind": "heart", "x": 540, "y": 1350, "r": 240, "c": "hot", "at": 18, "motion": "pulse" },
+     { "type": "sfx", "name": "pop", "at": 4 }, { "type": "sfx", "name": "shimmer", "at": 18, "volume": 0.4 }, { "type": "sfx", "name": "pop", "at": 66 }
+    ] }
+ ]
+}
