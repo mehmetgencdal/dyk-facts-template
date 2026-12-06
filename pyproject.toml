@@ -2,4 +2,4 @@
 name = "dyk-facts-template"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["mlx-audio", "soundfile", "numpy", "pillow"]
+dependencies = ["mlx-audio", "misaki[en]", "soundfile", "numpy", "pillow", "espeakng-loader", "phonemizer-fork", "num2words", "spacy"]
