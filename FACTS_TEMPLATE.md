@@ -9,10 +9,10 @@ Reference spec (a full, working video): `remotion/src/facts/specs/earth-template
 
 ```bash
 # 1. Write remotion/src/facts/specs/<id>.json  (id: lowercase-kebab)
-.venv/bin/python tools/facts.py vo <id>          # narration → scene lengths + pause cues (scene frames)
+uv run tools/facts.py vo <id>          # narration → scene lengths + pause cues (scene frames)
 # 2. Set each element's "at" frames from the printed pauses
-.venv/bin/python tools/facts.py stills <id>      # contact sheet → remotion/out/stills/<id>.png (Read it)
-.venv/bin/python tools/facts.py render <id> --send   # renders/<id>.mp4 + Telegram
+uv run tools/facts.py stills <id>      # contact sheet → remotion/out/stills/<id>.png (Read it)
+uv run tools/facts.py render <id> --send   # renders/<id>.mp4 + Telegram
 ```
 
 After changing narration text, run `vo` again. Changing only elements needs no `vo` run.

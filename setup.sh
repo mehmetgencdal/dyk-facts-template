@@ -1,10 +1,9 @@
 #!/bin/sh
-# One-time setup on a new machine (Apple Silicon Mac: Kokoro TTS runs on MLX).
+# One-time setup on a new machine (Apple Silicon Mac: Kokoro TTS runs on MLX). Needs uv and Node.
 set -e
 cd "$(dirname "$0")"
-python3 -m venv .venv
-.venv/bin/pip install -U pip
-.venv/bin/pip install -r requirements.txt
+command -v uv >/dev/null || { echo "install uv first: https://docs.astral.sh/uv/"; exit 1; }
+uv sync
 (cd remotion && npm ci)
 mkdir -p renders remotion/public/vo
-echo "OK. Try:  .venv/bin/python tools/facts.py vo earth-template && .venv/bin/python tools/facts.py render earth-template"
+echo "OK. Try:  uv run tools/facts.py vo earth-template && uv run tools/facts.py render earth-template"

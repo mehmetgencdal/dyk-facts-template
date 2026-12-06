@@ -5,16 +5,16 @@ One JSON spec per video in `remotion/src/facts/specs/`. Full authoring guide: [F
 Examples: `earth-template.json`, `tech-wild.json`, `faraday-cage.json`, `animals-wild.json`.
 
 ## Setup (new machine)
-Needs Apple Silicon Mac (mlx-audio), Python 3.10+, Node 18+, ffmpeg.
+Needs Apple Silicon Mac (mlx-audio), [uv](https://docs.astral.sh/uv/), Node 18+, ffmpeg.
 ```bash
 git clone <this repo> && cd dyk-facts-template && ./setup.sh
 ```
 
 ## Make a video
 ```bash
-.venv/bin/python tools/facts.py vo <id>        # narration + pause cues → set element "at" frames
-.venv/bin/python tools/facts.py stills <id>    # contact sheet: remotion/out/stills/<id>.png
-.venv/bin/python tools/facts.py render <id>    # renders/<id>.mp4   (add --send for Telegram)
+uv run tools/facts.py vo <id>        # narration + pause cues → set element "at" frames
+uv run tools/facts.py stills <id>    # contact sheet: remotion/out/stills/<id>.png
+uv run tools/facts.py render <id>    # renders/<id>.mp4   (add --send for Telegram)
 ```
 `vo` generates the timing file and registers the spec; run it on each machine before `stills`/`render`
 (timing and voice files are not committed).

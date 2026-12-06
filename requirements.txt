@@ -1,4 +1,0 @@
-mlx-audio
-soundfile
-numpy
-pillow

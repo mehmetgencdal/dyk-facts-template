@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Facts-video pipeline (see FACTS_TEMPLATE.md). Run from the project root with .venv/bin/python:
+"""Facts-video pipeline (see FACTS_TEMPLATE.md). Run from the project root with uv run:
   facts.py vo <id>                 Kokoro narration from spec → normalized clips, scene lengths, pause cues
   facts.py stills <id> [frames…]   contact sheet (default: one frame per scene) → compare/remotion/out/stills/<id>.png
   facts.py render <id> [--send]    render renders/<id>.mp4 (and send to Telegram)
