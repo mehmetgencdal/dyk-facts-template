@@ -8,6 +8,8 @@ import json, math, os, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RM = f"{ROOT}/remotion"; FD = f"{RM}/src/facts"
 FPS, LEAD, TAIL = 30, 6, 24
+import shutil
+NPX = shutil.which("npx") or "npx"
 
 def spec(i): return json.load(open(f"{FD}/specs/{i}.json"))
 
@@ -32,16 +34,33 @@ def pauses(a, sr):
         else: i += 1
     return out
 
+def make_tts(voice):
+    """Return synth(text) -> (float32 array, sample_rate). MLX on Apple Silicon, PyTorch kokoro elsewhere."""
+    import numpy as np, platform
+    lang = "b" if voice.startswith("b") else "a"
+    if sys.platform == "darwin" and platform.machine() == "arm64":
+        from mlx_audio.tts.utils import load_model
+        m = load_model("mlx-community/Kokoro-82M-bf16")
+        def synth(text):
+            r = list(m.generate(text=text, voice=voice, speed=1.0, lang_code=lang))
+            return np.concatenate([np.array(x.audio, dtype=np.float32) for x in r]), r[0].sample_rate
+    else:
+        from kokoro import KPipeline
+        p = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+        def synth(text):
+            parts = [a.numpy() if hasattr(a, "numpy") else np.asarray(a) for _, _, a in p(text, voice=voice, speed=1.0)]
+            return np.concatenate(parts).astype(np.float32), 24000
+    return synth
+
 def vo(i):
     import numpy as np, soundfile as sf
-    from mlx_audio.tts.utils import load_model
     s = spec(i); voice = s.get("voice", "am_michael"); out = f"{RM}/public/vo/facts_{i}"; os.makedirs(out, exist_ok=True)
+    os.makedirs(f"{FD}/timing", exist_ok=True)
     for f in os.listdir(out): os.remove(f"{out}/{f}")
-    m = load_model("mlx-community/Kokoro-82M-bf16")
+    synth = make_tts(voice)
     lens, rows, cues, start = [], [], [], 0
     for n, sc in enumerate(s["scenes"]):
-        r = list(m.generate(text=sc["vo"], voice=voice, speed=1.0, lang_code="b" if voice.startswith("b") else "a"))
-        a = np.concatenate([np.array(x.audio, dtype=np.float32) for x in r]); sr = r[0].sample_rate
+        a, sr = synth(sc["vo"])
         a *= 10 ** (-18 / 20) / max(np.sqrt(np.mean(a ** 2)), 1e-9); a *= min(1.0, 0.95 / max(np.abs(a).max(), 1e-9))
         name = f"{n + 1:02d}.wav"; sf.write(f"{out}/{name}", a, sr)
         dur = math.ceil(len(a) / sr * FPS); L = max(sc.get("minLen", 0), LEAD + dur + TAIL + (10 if n == len(s["scenes"]) - 1 else 0))
@@ -57,7 +76,7 @@ def stills(i, frames):
         st = 0; frames = []
         for L in t["lens"]: frames.append(st + int(L * 0.7)); st += L
     for fr in frames:
-        subprocess.run(["npx", "remotion", "still", "src/index.ts", f"Facts-{i}", f"{d}/{fr}.png", f"--frame={fr}", "--scale=0.35", "--log=error"], cwd=RM, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([NPX, "remotion", "still", "src/index.ts", f"Facts-{i}", f"{d}/{fr}.png", f"--frame={fr}", "--scale=0.35", "--log=error"], cwd=RM, check=True, stdout=subprocess.DEVNULL)
     sheet = f"{RM}/out/stills/{i}.png"
     code = ("import sys;from PIL import Image;fs=sys.argv[2:];ims=[Image.open(f) for f in fs];w,h=ims[0].size;"
             "S=Image.new('RGB',(w*len(ims),h));[S.paste(m,(k*w,0)) for k,m in enumerate(ims)];S.save(sys.argv[1])")
@@ -66,7 +85,7 @@ def stills(i, frames):
 
 def render(i):
     t0 = time.time(); outp = f"{ROOT}/renders/{i}.mp4"
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", f"Facts-{i}", outp, "--log=error"], cwd=RM, check=True)
+    subprocess.run([NPX, "remotion", "render", "src/index.ts", f"Facts-{i}", outp, "--log=error"], cwd=RM, check=True)
     print(f"rendered {outp} in {time.time() - t0:.0f} s, {os.path.getsize(outp) / 1e6:.1f} MB")
 
 if __name__ == "__main__":

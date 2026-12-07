@@ -1,5 +1,18 @@
 [project]
 name = "dyk-facts-template"
 version = "0.1.0"
-requires-python = ">=3.10"
-dependencies = ["mlx-audio", "misaki[en]", "soundfile", "numpy", "pillow", "espeakng-loader", "phonemizer-fork", "num2words", "spacy"]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "soundfile", "numpy", "pillow", "num2words", "spacy",
+  # Apple Silicon Mac: fast MLX Kokoro
+  "mlx-audio; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "misaki[en]; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "espeakng-loader; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "phonemizer-fork; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  # Windows / Linux / Intel Mac: PyTorch Kokoro (CPU works; CUDA if available)
+  "kokoro>=0.9.4; sys_platform != 'darwin' or platform_machine != 'arm64'",
+  "torch; sys_platform != 'darwin' or platform_machine != 'arm64'",
+]
+
+[tool.uv]
+package = false

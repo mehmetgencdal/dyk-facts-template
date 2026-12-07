@@ -5,10 +5,16 @@ One JSON spec per video in `remotion/src/facts/specs/`. Full authoring guide: [F
 Examples: `earth-template.json`, `tech-wild.json`, `faraday-cage.json`, `animals-wild.json`.
 
 ## Setup (new machine)
-Needs Apple Silicon Mac (mlx-audio), [uv](https://docs.astral.sh/uv/), Node 18+, ffmpeg.
+Needs [uv](https://docs.astral.sh/uv/), Node 18+, ffmpeg. Works on macOS, Windows and Linux:
+the right TTS backend is picked automatically (MLX Kokoro on Apple Silicon, PyTorch `kokoro` elsewhere).
 ```bash
-git clone <this repo> && cd dyk-facts-template && ./setup.sh
+gh repo clone mehmetgencdal/dyk-facts-template && cd dyk-facts-template
+./setup.sh        # macOS / Linux
+# Windows (PowerShell): .\setup.ps1
 ```
+On Windows/Linux the first `vo` run downloads the Kokoro model and may need `espeak-ng`
+(Linux: `apt install espeak-ng`; Windows: install from the espeak-ng releases page). PyTorch voices are
+slightly different/slower than MLX, so re-run `vo` and re-check timing there.
 
 ## Make a video
 ```bash
